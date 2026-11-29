@@ -2,19 +2,21 @@ package com.training.e_commerce.dto;
 
 import java.math.BigDecimal;
 
+import com.training.e_commerce.beans.OrderItem;
+
 public class OrderItemDTO {
 
     private Long id;
-    private OrderDTO order;
+    private Long orderId;
     private String productName;
     private Integer quantity;
     private BigDecimal price;
 
     public OrderItemDTO() {}
     
-    public OrderItemDTO(Long id, OrderDTO order, String productName, Integer quantity, BigDecimal price) {
+    public OrderItemDTO(Long id, Long orderId, String productName, Integer quantity, BigDecimal price) {
         this.id = id;
-        this.order = order;
+        this.orderId = orderId;
         this.productName = productName;
         this.quantity = quantity;
         this.price = price;
@@ -28,12 +30,12 @@ public class OrderItemDTO {
         this.id = id;
     }
     
-    public OrderDTO getOrder() {
-        return order;
+    public Long getOrderId() {
+        return orderId;
     }
     
-    public void setOrder(OrderDTO order) {
-        this.order = order;
+    public void setOrderId(Long orderId) {
+        this.orderId = orderId;
     }
     
     public String getProductName() {
@@ -60,5 +62,15 @@ public class OrderItemDTO {
         this.price = price;
     }
 
+    public static OrderItemDTO fromEntity(OrderItem order) {
+        if (order == null) {
+            return null;
+        }
 
+        return new OrderItemDTO(order.getId(),
+                order.getOrder().getId(),
+                order.getProductName(),
+                order.getQuantity(),
+                order.getPrice());
+    }
 }

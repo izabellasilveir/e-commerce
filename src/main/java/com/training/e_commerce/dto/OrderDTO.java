@@ -3,14 +3,15 @@ package com.training.e_commerce.dto;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
-import com.training.e_commerce.beans.Customer;
+import com.training.e_commerce.beans.Order;
 
 public class OrderDTO {
 
     private Long id;
 
-    private Customer customer;
+    private CustomerDTO customer;
 
     private LocalDateTime createdAt;
 
@@ -20,7 +21,7 @@ public class OrderDTO {
 
     public OrderDTO() {}
 
-    public OrderDTO(Long id, Customer customer, LocalDateTime createdAt, BigDecimal total, List<OrderItemDTO> items) {
+    public OrderDTO(Long id, CustomerDTO customer,LocalDateTime createdAt, BigDecimal total, List<OrderItemDTO> items) {
         this.id = id;
         this.customer = customer;
         this.createdAt = createdAt;
@@ -36,11 +37,11 @@ public class OrderDTO {
         this.id = id;
     }
 
-    public Customer getCustomer() {
+    public CustomerDTO getCustomer() {
         return customer;
     }
 
-    public void setCustomer(Customer customer) {
+    public void setCustomer(CustomerDTO customer) {
         this.customer = customer;
     }
 
@@ -66,6 +67,17 @@ public class OrderDTO {
 
     public void setItems(List<OrderItemDTO> items) {
         this.items = items;
+    }
+
+    public static OrderDTO fromEntity(Order order) {
+        if (order == null) {
+            return null;
+        }
+        return new OrderDTO(order.getId(),
+                CustomerDTO.fromEntity(order.getCustomer()),
+                order.getCreatedAt(),
+                order.getTotal(),
+                order.getItems().stream().map(OrderItemDTO::fromEntity).collect(Collectors.toList()));
     }
 
     
